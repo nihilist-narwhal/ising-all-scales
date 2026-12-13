@@ -1,0 +1,335 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\usepackage[margin=25mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Fourth cumulants at every scale in the critical three-dimensional Ising model},
+ pdfauthor={Nihilist Narwhal}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{3pt plus 1pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\title{\bfseries Fourth cumulants at every scale in the critical three-dimensional Ising model}
+\author{Nihilist Narwhal}
+\date{13 December 2026}
+\AtBeginDocument{\setlength{\abovedisplayskip}{7pt plus 1pt minus 2pt}\setlength{\belowdisplayskip}{7pt plus 1pt minus 2pt}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Fourth cumulants at every scale in the critical\\[2pt] three-dimensional Ising model\par}
+\medskip
+{\large\scshape Nihilist Narwhal\par}
+\smallskip
+13 December 2026
+\end{center}
+\begin{abstract}
+For the critical nearest-neighbour Ising model on $\mathbb{Z}^{3}$ at zero field, Huang obtained a lower bound on the negative fourth cumulant along an unbounded set of dyadic radii. We propose an extension to every sufficiently large radius. Prediction from a single lattice plane gives a uniform lower bound on the growth of the truncated susceptibility. A dilation argument using Huang's local inverse covariance treats radii at which this growth is slow. Two applications of the four-current inequality then give the bound at the remaining radii. It follows that every nonzero subsequential scaling limit of the spin field fails Wick's rule.
+\end{abstract}
+\section{Main results}
+We consider the ferromagnetic nearest-neighbour Ising model on $\mathbb{Z}^{3}$ at zero field and critical coupling $\beta_{c}$. On finite boxes the free state assigns a configuration $\sigma$ weight proportional to $\exp(\beta_{c}\sum_{\left\{ x,y \right\}}\sigma_{x}\sigma_{y})$, where each edge is counted once. Write $G(x) = \mathbb{E}\left\lbrack \sigma_{0}\sigma_{x} \right\rbrack$, use the maximum norm $|x|$, and put
+\[
+\Lambda_{R} = \left\{ x \in \mathbb{Z}^{3}:|x| \leq R \right\},\quad X_{R} = \sum_{x \in \Lambda_{R}}G(x),\quad g_{R} = \frac{X_{R}}{R^{3}}.
+\]
+For four centred variables we write $U_{4}$ for their joint fourth cumulant, the fourth moment less the three products of pair moments. Put $J = - \frac{U_{4}}{2}$. A site denotes its spin and a finitely supported lattice test $f$ denotes $\sigma(f) = \sum_{x}f(x)\sigma_{x}$. We extend $G$ and $J$ to spin sums by multilinearity.
+
+\noindent\textbf{Theorem 1.} For each $K > 0$ there are $c_{K} > 0$ and $R_{K} < \infty$ such that, for every real $R \geq R_{K}$ and every four sites of diameter at most $KR$,
+\begin{equation}
+J\left( x_{1},x_{2},x_{3},x_{4} \right) \geq c_{K}g_{R}^{2}.
+\end{equation}
+The sites may coincide. The constant is uniform in their positions.
+
+\noindent\textbf{Theorem 2.} Put $f_{R}(x) = f(x/R)$ and $S_{R}(f) = \frac{\sigma(f_{R})}{\sqrt{R^{3}X_{R}}}$. The laws of $S_{R}$ are tight in the strong topology of tempered distributions. For every quartet of nonzero, nonnegative tests $f_{1},\ldots,f_{4} \in C_{c}^{\infty}\left( \mathbb{R}^{3} \right)$,
+\begin{equation}
+\liminf_{R \rightarrow \infty}\left( - \operatorname{cum}(S_{R}\left( f_{1} \right),\ldots,S_{R}\left( f_{4} \right)) \right) > 0.
+\end{equation}
+Every subsequential limit therefore fails Wick's rule, even on disjoint supports. This includes any scalar normalization giving a nonzero limit in law on compact smooth tests. The limiting fields are reflection positive across the coordinate planes. Uniqueness and conformal invariance remain open.
+
+\noindent\textbf{Structure of the proof.} Proposition 7 excludes arbitrarily flat growth of $X_{R}$ across a doubling. Proposition 9 then treats slow growth at a larger fixed dilation. Faster growth allows a sum over shells in \S8. The choice of exponent in that sum rests on the strict inequalities $\frac{3}{2} < \frac{7}{4} < 2$.
+
+\smallskip\noindent\textit{Preprint.} This manuscript has not been peer reviewed. AI systems were used extensively to develop and check the proposed proof and to write this manuscript.
+\newpage
+
+\section{Two-point estimates and the four-current inequality}
+For $0 < \beta \leq \beta_{c}$ use subscripts $\beta$ on $G,X$ and $J$ when the coupling must be specified. Thus $X_{\beta,s} = \sum_{x \in \Lambda_{s}}G_{\beta}(x)$. The state is the infinite-volume free state. At criticality it is unique by \cite{ADS}. We use divergence of the critical susceptibility and finiteness below criticality as in \cite{AD}, \S5. At fixed sites the free correlations increase to their critical values by finite-volume continuity and monotone exhaustion.
+
+\noindent\textbf{Spatial comparisons.} Throughout, $C$ may increase from line to line. Constants are uniform for $\frac{\beta_{c}}{2} \leq \beta \leq \beta_{c}$. Write $a_{\beta}(n) = G_{\beta}\left( ne_{1} \right)$. By the Messager--Miracle-Sol\'e inequalities, the transfer representation and the sliding susceptibility estimate in \cite{AD}, (5.2), Propositions 5.1, 5.3 and Theorem 5.6,
+\begin{equation}
+a_{\beta}\left( \left\| x \right\|_{1} \right) \leq G_{\beta}(x) \leq a_{\beta}\left( |x| \right) \leq C\frac{X_{\beta,|x|}}{|x|^{3}}\quad(x \neq 0),
+\end{equation}
+\begin{equation}
+X_{\beta,t} \leq C\left( \frac{t}{s} \right)^{2}X_{\beta,s}\quad(t \geq s \geq 1).
+\end{equation}
+The last bound in (3) follows by summing the first comparison over an $\ell^{1}$ ball. Each coordinate section of $G_{\beta}$ is even and decreasing in absolute distance. The axial sequence is log-convex, since it is a moment sequence on $\lbrack 0,1\rbrack$. These statements pass to the critical coupling.
+
+\noindent\textbf{Lemma 3 (mass in an annulus).} Suppose along a sequence $R \rightarrow \infty$ an annulus $bR \leq |x| \leq BR$, with $0 < b < B$ fixed, carries mass at least $cX_{R}$, $c > 0$. Then for each fixed $L > 0$,
+\begin{equation}
+G(x) \geq c_{L}g_{R}\quad\left( |x| \leq LR \right).
+\end{equation}
+Indeed, (3) gives $a\left( \left\lfloor {bR} \right\rfloor \right) \geq c'g_{R}$, whereas (3)--(4) give $a\left( \left\lfloor {b\frac{R}{2}} \right\rfloor \right) \leq C_{b}g_{R}$. The secant slope of $\log a$ between these indices is at least $- \frac{C}{R}$. Convexity extends this lower bound on the slope to the right. Use monotonicity to the left and the first inequality in (3) up to axial distance $\left\lceil {3LR} \right\rceil$. \hfill$\square$
+
+\noindent\textbf{Transport of four spins.} We use Proposition 3.2 of Huang \cite{H} in the following notation. Let $A_{i}$ be nonnegative finite spin sums, $a_{i}(u) = G\left( A_{i},u \right)$ and
+\[
+H_{ij}(u,w) = a_{i}(u)a_{j}(w) + a_{i}(w)a_{j}(u).
+\]
+For every nonnegative finitely supported weight $b(u,v)$,
+\begin{equation}
+\left( \sum_{u,v}b(u,v)a_{1}(u)a_{4}(v)J\left( A_{2},u,A_{3},v \right) \right)^{2} \leq J\left( A_{1},A_{2},A_{3},A_{4} \right)\mathcal{E}(b),
+\end{equation}
+where the two pairings in the next sum are $12|34$ and $13|24$,
+\[
+\mathcal{E}(b) = \sum_{ij~|~kl}\sum_{u,v,w,z}b(u,v)b(w,z)G(u,w)G(v,z)H_{ij}(u,w)H_{kl}(v,z).
+\]
+The current representation \cite{H}, (8), gives $J \geq 0$ entrywise. Repeated sites and overlapping supports are allowed in (6). This last point will let us average over translated boxes.
+
+\newpage
+\section{Prediction from a single plane}
+Write $x = (n,y) \in \mathbb{Z} \times \mathbb{Z}^{2}$. We work below criticality so that all Fourier series of the two-point function converge absolutely. Integrals on $\mathbb{T}^{j} = \lbrack - \pi,\pi\rbrack^{j}$ use normalized Haar measure. A hat denotes the transform with phase $\exp( - ip \cdot y)$. Put
+\[
+K_{s}(p) = \sum_{y \in \mathbb{Z}^{2}}G_{\beta}(s,y)e^{- ip \cdot y},\quad s \geq 0,\quad p \in \mathbb{T}^{2}.
+\]
+The transfer representation in \cite{AD}, Proposition 5.3, gives a positive measure on $\lbrack 0,1\rbrack$ whose $s$-th moment is $K_{s}(p)$. Indeed, apply that proposition to a plane wave restricted to a transverse box and normalized in $\ell^{2}$, using real and imaginary parts. The relative overlaps of the box and each fixed translate tend to one. Absolute summability gives convergence of the moments, and compactness gives a representing measure. In particular,
+\begin{equation}
+0 \leq K_{s + 1} \leq K_{s},\quad K_{s}^{2} \leq K_{0}K_{2s}.
+\end{equation}
+
+\noindent\textbf{Lemma 4.} Let $\nu$ be a finitely supported probability on $\mathbb{Z}^{2}$ and $s \geq 1$. Let $f$ and $f'$ put these weights on the layers $- s$ and $s$, respectively. Then
+\begin{equation}
+G_{\beta}(f,f') \leq 2\int_{\mathbb{T}^{2}}|\hat{\nu}(p)|^{2}\frac{K_s(p)^2}{K_0(p)}\,dp.
+\end{equation}
+
+\noindent\emph{Proof.} In a large free box put $S = \left\{ x:x_{1} = 0 \right\}$ inside the box. Cut the bonds from layer zero to layer one. For $F = f + f'$, consider the minimum variance of $\sigma(F) - \sigma(b)$ over weights $b$ on $S$. Restoring the cut bonds can only decrease this minimum by \cite{H}, Proposition 7.1. In fact, for a restored bond $uv$ with $u \in S$ and optimal residual $W$, the derivative is
+\[
+2G(u,W)G(v,W) - 2J(u,v,W,W) \leq 0.
+\]
+Because $u \in S$, orthogonality gives $G(u,W) = 0$. The second has the asserted sign by differentiating the field covariance bound of \cite{DSS}, Corollary 1.3, twice at zero in the signed direction $W$.
+
+On the cut graph take $b = 0$. The two test layers lie in different components because $s \geq 1$. Disconnection and Griffiths' inequality bound the resulting cost by the two uncut self-variances added together. Thus the squared norm of the projection of $\sigma(F)$ onto the plane spins is at least $2G(f,f')$ in the uncut box.
+
+Let $B_{n}$ be the uncut plane covariance matrix, extended by identity off the box in $\ell^{2}\left( \mathbb{Z}^{2} \right)$. Conditioning first on one parity class and then on the other, the remaining spins are independent with variance at least $\operatorname{sech}^{2}(6\beta)$. Averaging the two lower bounds gives $B_{n} \geq \frac{1}{2}\operatorname{sech}^{2}(6\beta)I$. The row sums are uniformly bounded by susceptibility. Entrywise convergence and domination by the infinite-volume correlations give strong convergence on finite vectors, hence on $\ell^{2}$, to convolution $B$ with $G_{\beta}(0, \cdot )$. Since the lower bound persists in the limit, the identity
+\[
+B_{n}^{- 1} - B^{- 1} = B_{n}^{- 1}\left( B - B_{n} \right)B^{- 1}
+\]
+gives strong convergence of the inverses.
+
+The plane covariance vector of $F$, extended by zero, likewise converges in $\ell^{2}$ to $v = 2G_{\beta}(s, \cdot ) \ast \nu$. The limiting squared projection norm is $\langle v,B^{- 1}v\rangle$. The plane Fourier transforms are $\hat{v} = 2K_{s}\hat{\nu}$ and the multiplier of $B$ is $K_{0}$. Plancherel gives (8) after division by two. \hfill$\square$
+\newpage
+
+\section{A frequency estimate for separated layers}
+We first show that transverse frequencies on the scale $\frac{1}{r}$ see a definite fraction of the mass in the smaller cube. We suppress $\beta \in \lbrack\frac{\beta_{c}}{2},\beta_{c})$ from the notation.
+
+\noindent\textbf{Lemma 5.} Uniformly for integers $r \geq 1$ and $|p| \leq \frac{1}{r}$,
+\begin{equation}
+K_{0}(p) \geq c\frac{X_{r}}{r}.
+\end{equation}
+
+\noindent\emph{Proof.} Let $Q = \Lambda_{r}$, $W = \frac{1_{Q} \ast 1_{- Q}}{|Q|}$ and $F = {\hat{G}}_{\beta}$. Then $W \geq \frac{1}{8}$ on $Q$, $W$ vanishes outside $\Lambda_{2r}$, $\hat{W} \geq 0$ and $\int\hat{W} = 1$. For an integer $L \geq 4$ define $\Delta$ by its transform
+\[
+\hat{\Delta}(q) = \hat{W}(q)\prod_{j = 1}^{3}\left( 1 - \cos(Lrq_{j}) \right).
+\]
+In space this gives $W$ plus at most 26 translates centred at $Lrv$, $v \in \left\{ - 1,0,1 \right\}^{3}$ nonzero, with coefficients of modulus at most one. Each translate contributes at most $C\frac{X_{r}}{L}$ in absolute value against $G_{\beta}$ by (3)--(4), since its support lies at distance at least $L\frac{r}{2}$ and has $O\left( r^{3} \right)$ sites. Fix $L$ large enough that $\int\hat{\Delta}F \geq \frac{X_{r}}{16}$.
+
+Put $q_{\star} = \left( \frac{1}{r},\frac{1}{r},\frac{1}{r} \right)$. By the coordinate comparisons of \cite{AD}, Proposition 5.4 (1)--(2), off the coordinate planes
+\[
+F(q) \leq CF\left( q_{\star} \right)\prod_{j = 1}^{3}\max(1,\frac{1}{r^{2}q_{j}^{2}}).
+\]
+Indeed in each coordinate use monotonicity of $F$ above $\frac{1}{r}$ and of $\sin^{2}\left( \frac{q_{j}}{2} \right)F(q)$ below it, in absolute frequency. Each factor is bounded by $CL^{2}$ after multiplication by $1 - \cos(Lrq_{j})$. Thus $X_{r} \leq C_{L}F\left( q_{\star} \right)$. For $|p| \leq \frac{1}{r}$ integrate $F(u,p) \geq F\left( q_{\star} \right)$ over $|u| \leq \frac{1}{r}$ and use positivity elsewhere to obtain (9). \hfill$\square$
+
+\noindent\textbf{Lemma 6.} Along any subcritical sequence with $\frac{r}{s} \rightarrow 0$, $X_{r} \rightarrow \infty$ and $X_{s} \leq 10X_{r}$, it is impossible to have, for a fixed $c > 0$, both
+\begin{equation}
+a(4s) \geq ca(s),\quad a(s) \geq c\left( \frac{r}{s} \right)^{1/10}\frac{X_{s}}{s^{3}}.
+\end{equation}
+
+\noindent\emph{Proof.} Set $B = \frac{X_{s}}{s^{3}}$, $\varepsilon = \left( \frac{r}{s} \right)^{1/3}$ and take $\nu$ uniform on the transverse square of radius $\left\lfloor \frac{s}{4} \right\rfloor$. By (3) the left side of (8) is at least $a(4s)$. The geometric sum gives $|\hat{\nu}(p)| \leq \min(1,\frac{C}{s|p|})$. Split the integral into three parts, fixing $M > 1$.
+
+\noindent\textbf{High frequencies, $|p| > \frac{M}{s}$.} By (7) this part is at most $CM^{- 2}\int K_{2s} \leq CM^{- 2}a(s)$.
+
+\noindent\textbf{Low frequencies, $|p| < \frac{\varepsilon}{s}$.} Put $t = \frac{s}{\varepsilon}$. If $\eta$ is uniform on a transverse square of radius $\left\lfloor \frac{t}{8} \right\rfloor$ then $|\hat{\eta}| \geq \frac{1}{2}$ on this region, by the bound on the phase. By (7), the contribution is at most
+\[
+C\int|\hat{\eta}|^{2}K_{2s} \leq Ct^{- 2}\sum_{|y| \leq t}G_{\beta}(2s,y) \leq CB\frac{s}{t}.
+\]
+Indeed (3)--(4) give $G_{\beta}(2s,y) \leq CB\frac{s}{s + |y|}$, and the autocorrelation of $\eta$ is bounded by $Ct^{- 2}$. Thus this part is $O(\varepsilon B)$.
+\newpage
+
+\noindent\textbf{Middle frequencies, $\frac{\varepsilon}{s} \leq |p| \leq \frac{M}{s}$.} Since $\frac{M}{s} \leq \frac{1}{r}$ eventually, (9) bounds the contribution in (8) by $C\left( \frac{r}{X_{r}} \right)\int_{\text{middle}}K_{s}^{2}$. For large $s$ let $h = \left\lfloor \frac{s}{2M} \right\rfloor$. At least one transverse coordinate satisfies $|1 - e^{- ihp_{j}}| \geq c\frac{\varepsilon}{M}$. On applying Plancherel in both coordinates we obtain
+\[
+\int_{\text{middle}}K_{s}^{2} \leq C\frac{M^{2}}{\varepsilon^{2}}\sum_{j = 2}^{3}\sum_{y \in \mathbb{Z}^{2}}|G_{\beta}\left( s,y + he_{j} \right) - G_{\beta}(s,y)|^{2}.
+\]
+Here $e_{2},e_{3}$ denote the transverse directions. For fixed last coordinate $z$, the sequence $b(u) = G_{\beta}(s,u,z)$ is even and decreasing for $u \geq 0$. Its total variation is $2b(0)$, so $\sum_{u}|b(u + h) - b(u)|^{2} \leq 2h{b(0)}^{2}$. By (3)--(4),
+\[
+\sum_{z}G_{\beta}(s,0,z)^{2} \leq CB^{2}\sum_{z}\left( \frac{s}{s + |z|} \right)^{2} \leq CsB^{2}.
+\]
+Thus the middle contribution is bounded by
+\[
+C_{M}\frac{r}{X_{r}}\varepsilon^{- 2}s^{2}B^{2} \leq C_{M}\varepsilon B.
+\]
+By (10), $\varepsilon\frac{B}{a(s)} = O\left( \left( \frac{r}{s} \right)^{7/30} \right)$. Fix $M$ large enough to make the high-frequency bound smaller than $c\frac{a(s)}{2}$, then let $\frac{r}{s}$ tend to zero. This contradicts (8) and proves Lemma 6. \hfill$\square$
+
+\section{Uniform growth of the susceptibility}
+\noindent\textbf{Proposition 7.} At criticality there are $\delta > 0$ and $R_{0}$ such that
+\begin{equation}
+X_{2R} \geq (1 + \delta)X_{R}\quad\left( R \geq R_{0} \right).
+\end{equation}
+
+\noindent\emph{Proof.} First take integer radii. Suppose $R \rightarrow \infty$ with $\frac{X_{2R}}{X_{R}} \rightarrow 1$. No fixed annulus $bR \leq |x| \leq BR$ can carry a positive fraction of $X_{R}$ on a subsequence. Otherwise (5) on the annulus between $R$ and $2R$ gives a contradiction. Thus $\frac{X_{\left\lfloor {tR} \right\rfloor}}{X_{R}} \rightarrow 1$ for each $t > 0$. Choose $r = o(R)$ by diagonalization with $X_{r} \geq \frac{X_{R}}{2}$. In particular $r \rightarrow \infty$, since $X_{R} \rightarrow \infty$.
+
+Let $S$ be the first radius above $R$ with $X_{S} \geq 2X_{R}$. Then $\frac{S}{R} \rightarrow \infty$ and $X_{S} \leq \left( 2 + o(1) \right)X_{R}$, since (3) bounds a single shell by $C\frac{X_{S}}{S}$. For the successive radii $s_{j} = 2^{j}R < S$, put
+\[
+b_{j} = s_{j}^{3}\frac{a\left( s_{j} \right)}{X_{R}},\quad j = 0,\ldots,\left\lceil {\log_{2}\left( \frac{S}{R} \right)} \right\rceil - 1.
+\]
+By (3), summing the shells up to $S$ gives $\sum_{j}b_{j} \geq c > 0$. Yet $b_{0} \rightarrow 0$ by summing the lower bound $a(R)$ on $\frac{2R}{3} \leq \left\| x \right\|_{1} \leq R$, and $b_{1} \leq 8b_{0}$.
+\newpage
+
+\noindent\textbf{Selecting an intermediate scale.} Call an index good if $b_{j}\geq {\left( \frac{r}{s_{j}} \right)}^{1/10}$. The sum over the other indices is at most ${C\left( \frac{r}{R} \right)}^{1/10} = o(1)$ by a geometric series. We claim that some good index satisfies
+\[
+a\left( 4s_{j} \right) \geq 10^{- 3}a\left( s_{j} \right).
+\]
+Otherwise, for every good predecessor $j - 2$ we have $b_{j} \leq 0.064b_{j - 2}$, and for every other predecessor monotonicity gives $b_{j} \leq 64b_{j - 2}$. Summing over good indices, including the first two separately, gives
+\[
+0.936\sum_{\text{good}}b_{j} \leq b_{0} + b_{1} + 64\sum_{\text{other}}b_{j} = o(1),
+\]
+contrary to the lower bound on the sum. For such a good $s = s_{j}$ we have $X_{s} \leq 5X_{r}$ and $a(s) \geq \frac{1}{5}\left( \frac{r}{s} \right)^{1/10}\frac{X_{s}}{s^{3}}$.
+
+For each pair $r,s$ choose a subcritical coupling sufficiently close to $\beta_{c}$ to retain at least half the critical values of $X_{r}$, $a(s)$ and $a(4s)$. The other comparisons follow by monotonicity in the coupling. These choices satisfy the hypotheses of Lemma 6 and (10) with a common positive constant. This contradiction proves (11) for integers. For real radii use $\left\lfloor {2R} \right\rfloor \geq 2\left\lfloor R \right\rfloor$. \hfill$\square$
+
+\section{Locality of the inverse covariance}
+By (11) the annulus between $R$ and $2R$ gives (5) for every sufficiently large radius. Iterating (11) also gives
+\begin{equation}
+\lim\limits_{\eta \downarrow 0}\limsup_{R \rightarrow \infty}\frac{X_{\eta R}}{X_{R}} = 0,\quad\frac{X_{2^{j}R}}{X_{R}}\geq {(1 + \delta)}^{j}\quad(j \geq 0).
+\end{equation}
+For the first assertion iterate from $\eta R$ through $\left\lfloor {\log_{2}\left( \frac{1}{\eta} \right)} \right\rfloor$ doublings, taking $R$ large at fixed $\eta$. We now explain why these facts suffice in place of the selected radii of \cite{H}.
+
+\noindent\textbf{From a small quartet to every fixed box.} Suppose that, along a diverging sequence,
+\begin{equation}
+g_{R}^{- 2}\min\limits_{\operatorname{diam} \leq 20R}J\left( x_{1},x_{2},x_{3},x_{4} \right) \rightarrow 0.
+\end{equation}
+For each fixed $L > 0$ let $Y = 1_{\Lambda_{LR}}$. The argument of \cite{H}, (18), gives
+\begin{equation}
+J(Y,Y,Y,Y) = o\left( \left( R^{3}X_{R} \right)^{2} \right).
+\end{equation}
+Indeed, translate a minimizing quartet to start at zero and let $U$ be the uniform average on a translate of the box at distances comparable to $R$ from all four sites. Use (6) with $b = U \otimes U$. By (5) the two exterior rows are bounded below by $c_{L}g_{R}$ on the box. Every row from a site or from $U$ is at most $C_{L}g_{R}$ there, by separation or averaging (3)--(4). Hence replacing the exterior pair by $U$ bounds the new $\frac{J}{g_{R}^{2}}$ by a constant times the square root of the old one. Repeat for the other pair and undo the averaging to get (14).
+\newpage
+
+\noindent\textbf{Lemma 8 (local inverse, after Huang).} Given any sequence satisfying (13), there is a subsequence along which the measures
+\[
+\mu_{R} = X_{R}^{- 1}\sum_{x \in \mathbb{Z}^{3}}G(x)\delta_{x/R}
+\]
+converge vaguely to a measure $\mu$ of infinite mass with $\mu(\lbrack - 1,1\rbrack^{3}) = 1$. Its Fourier transform has a positive density $w$ for which, almost everywhere,
+\begin{equation}
+\frac{1}{w(q)} = P(q) = \sum_{I \subseteq \left\{ 1,2,3 \right\}}c_{I}\prod_{i \in I}q_{i}^{2},\quad c_{I} \geq 0.
+\end{equation}
+
+\noindent\emph{Proof using the intermediate results of \cite{H}.} We give the scale checks because Theorem 1.2 of \cite{H} alone only applies to a selected set of radii. By (4) the measures have bounded mass on compact sets and uniformly polynomial growth. Away from zero, (3)--(4) dominate any vague limit by a locally bounded density, bounded by $\frac{C}{|x|}$ at infinity. The limit has no atom at zero by (12). Cube boundaries have zero mass, hence the two assertions on mass follow from the definition and (12).
+
+\noindent\textbf{Prediction and the order of limits.} In the covariance norm
+\[
+\left\| f \right\|_{\mu}^{2} = \int\int\overline{f(x)}f(x + y)\,dx\,d\mu(y),
+\]
+let $\Pi_{h}$ project onto tests supported in the open shell of width $h$ about a cube boundary, taking the closed span. Lemmas 6.1--6.2 of \cite{H} give a spectral density $w \geq c\prod_{i}\left( 1 + q_{i}^{2} \right)^{- 1}$ and convergence of the prediction energies at continuity widths. Their proofs use the bulk estimates, the nonzero vague limit and the spectral comparisons from \cite{AD}. In particular the smoothing estimate \cite{H}, (24), controls arbitrary signed predictors. The two power bounds in \cite{H}, (22), are unnecessary here.
+
+For the cut comparison in \cite{H}, \S\S8--10, the small-distance input (29) is exactly (12). To see where (14) enters, fix $V = \Lambda_{LR}$. Translating $i \in V$ by all vectors in $\Lambda_{\frac{R}{2}}$ and enlarging the box in (14) gives $\sum_{l \in V}J(i,l,Y,Y) = o\left( R^{3}X_{R}^{2} \right)$ uniformly in $i$. Therefore
+\[
+\sup\limits_{i \in V}X_{R}^{- 3}\sum_{l \in V}G(i,l)J(i,l,Y,Y) \rightarrow 0.
+\]
+Outside distance $\eta R$ use (3)--(4). Inside, use $J(i,l,Y,Y) \leq G(i,Y)G(l,Y) \leq C_{L}X_{R}^{2}$ and then (12). This gives \cite{H}, (37). The lower bound on smaller cubes in Proposition 8.6 there follows from (4) with the radii exchanged.
+
+With these inputs, the erasure estimate of \cite{H}, Lemma 9.1, and the noisy prediction comparison, Theorem 10.1, give Corollary 10.2 there. To recall the sign argument, let $P_{\infty}$ and $P_{t}$ denote exact and penalized prediction errors, with superscripts $0,1$ for the cut and restored graphs. By \cite{H}, Proposition 7.1, $B = P_{\infty}^{0} - P_{\infty}^{1}$ is positive semidefinite. On nonnegative tests at fixed penalty, \cite{H}, (45), gives
+\[
+0 \leq B\left( f_{R},f_{R} \right) \leq \left( P_{t}^{1} - P_{\infty}^{1} \right)\left( f_{R},f_{R} \right) + o\left( R^{3}X_{R} \right).
+\] The mixed entry across the cut is zero before restoration, so Cauchy--Schwarz bounds the mixed entry afterwards. Take free volume first, then the scaling limit at fixed penalty, then $t \rightarrow \infty$. Lemma 6.2 of \cite{H} makes the normalized upper bound vanish at continuity widths. Thus for each cube and all but countably many widths, the residuals $\left( I - \Pi_{h} \right)f$ and $\left( I - \Pi_{h} \right)g$ of interior and exterior tests are orthogonal. The simultaneous assertion follows by using a countable dense family as in \cite{H}, \S10.1.
+\newpage
+
+\noindent\textbf{Locality.} Here is the last step of \cite{H}, \S11. The lower bound on $w$ makes testing against a compact smooth function $b$ a continuous functional on the covariance space. Its representative has Fourier transform $\frac{\hat{b}}{w}$. Indeed the transforms of compact smooth tests are dense in $L^{2}(wdq)$, since any orthogonal vector multiplied by $w$ has zero inverse transform as a distribution. For $b$ and $d_{0}$ supported strictly inside and outside a cube, choose an admissible shell avoiding both supports. The closed shell space and the closures of the two residual spaces are mutually orthogonal and span the covariance space. To see spanning, cut tests off near the two shell boundaries, using $\left\| f \right\|_{\mu}^{2} \leq \mu(B - B)\left\| f \right\|_{L^{2}}^{2}$ for tests supported in a fixed compact $B$.
+
+The representatives of $b,d_{0}$ thus belong to opposite residual spaces. Consequently $\int\overline{\hat{b}}\frac{\hat{d_{0}}}{w} = 0$. Taking $b$ to an approximate identity at the origin gives that the inverse transform of $\frac{1}{w}$ is supported at zero. Hence $\frac{1}{w}$ is a polynomial. The spectral lower bound limits its degree to two in each variable. Coordinate reflections give even powers, and nonnegativity on each coordinate subspace gives $c_{I} \geq 0$ by taking all coordinates in $I$ large and equal and setting the others to zero. This proves (15). \hfill$\square$
+
+\section{A fourth-cumulant bound at a fixed dilation}
+\noindent\textbf{Proposition 9.} Put $\alpha = \frac{7}{4}$. For some fixed dyadic integer $D > 1$ and some $c > 0$, all sufficiently large dyadic radii $r$ satisfy
+\begin{equation}
+X_{Dr} \leq D^{\alpha}X_{r}\quad \Longrightarrow \quad\min\limits_{\operatorname{diam} \leq 20r}J \geq cg_{r}^{2}.
+\end{equation}
+
+\noindent\emph{Proof.} Fix a nonnegative smooth compactly supported function $\varphi$ with autocorrelation $h = \varphi \ast \widetilde{\varphi}$ bounded below by $m > 0$ on the unit cube. Here $\widetilde{\varphi}(x) = \varphi( - x)$. Write $0 \leq h \leq M$ and take $\operatorname{supp}h \subseteq \lbrack - A,A\rbrack^{3}$ with $A$ dyadic. Choose $L$ dyadic so large that $mL^{2} > {M(AL)}^{\alpha}$ and put $D = AL$.
+
+Failure of (16) gives a sequence satisfying (13) at $R = r$ with $X_{Dr} \leq D^{\alpha}X_{r}$. Take the limit in Lemma 8. For $t \geq 1$ define
+\begin{equation}
+T(t) = \int h\left( \frac{x}{t} \right)\,d\mu(x) = (2\pi)^{- 3}\int w\left( \frac{q}{t} \right)|\hat{\varphi}(q)|^{2}\,dq.
+\end{equation}
+This is the covariance identity applied to $t^{- 3}\varphi(\frac{\cdot}{t})$ and multiplied by $t^{3}$. If $c_{\varnothing} > 0$, then $w$ is bounded, contradicting $T(t) \geq m\mu(\lbrack - t,t\rbrack^{3}) \rightarrow \infty$. Thus every surviving monomial in $P$ has degree at least two. In particular $P\left( \frac{q}{L} \right) \leq L^{- 2}P(q)$, so $T(L) \geq L^{2}T(1) \geq mL^{2}$. But $\int h\left( \frac{x}{L} \right)d\mu_{r}(x) \leq MD^{\alpha}$ along the sequence. Vague convergence gives a contradiction. \hfill$\square$
+
+For an explicit choice take $0 \leq \varphi \leq 1$, equal to one on $\lbrack - 0.9,0.9\rbrack^{3}$ and supported inside $( - 1,1)^{3}$. The overlap of two such inner cubes displaced by at most one in each coordinate has volume at least $0.8^{3}$. Thus $m = \frac{1}{2}$, $M = 8$ and $A = 2$ suffice. For $L = 2^{24}$ and $D = 2^{25}$ the two sides of the strict comparison are $2^{47}$ and $2^{46.75}$. The comparison needs a single dilation, independently of the limiting measure.
+\newpage
+
+\section{Propagation to all scales}
+\noindent\emph{Proof of Theorem 1.} Let $R$ be a large dyadic radius. Descend through $R,\frac{R}{D},\frac{R}{D^{2}},\ldots$ while the radius is at least the threshold in Proposition 9. Take $r$ to be the first radius satisfying the premise of (16). If none exists, set $r = 1$ and use single sites in the argument below. In either case
+\begin{equation}
+\frac{X_{s}}{X_{R}} \leq C_{D}\left( \frac{s}{R} \right)^{\alpha}\quad(r \leq s \leq R).
+\end{equation}
+Write $t_{j} = \frac{R}{D^{j}}$. If the first success is $r = t_{k}$, the case $k = 0$ is immediate. For $k \geq 1$, we use failure of the test only for $1 \leq j < k$, obtaining $X_{t_{j}} < D^{- \alpha}X_{t_{j - 1}}$. For $r \leq s \leq R$ choose $0 \leq m < k$ with $t_{m + 1} \leq s \leq t_{m}$. Thus
+\[
+X_{s} \leq X_{t_{m}} \leq D^{- m\alpha}X_{R} \leq D^{\alpha}\left( \frac{s}{R} \right)^{\alpha}X_{R}.
+\]
+In particular at $s = r$ we stop at $t_{k - 1} = Dr$. If all tests fail, iteration reaches the smallest tested radius, bounded by $D$ times the threshold. Monotonicity covers the remaining radii down to one after increasing the constant in (18).
+
+Translate the given sites $A_{1},\ldots,A_{4}$ so they are in $\Lambda_{KR}$. Take a translate $V$ of $\Lambda_{R}$ centred at $\left\lceil {(K + 10)R} \right\rceil e_{1}$ and write $N = |V|$. For each $m \in V$ let $U_{m}$ be the uniform probability on $m + \Lambda_{r}$, or the point mass at $m$ in the single-site case. On all these supports $G\left( A_{i},u \right)$ is between $c_{K}g_{R}$ and $C_{K}g_{R}$ by (3)--(5). For $U = U_{m}$ we have
+\[
+G(U,u) \leq Cg_{r}\quad\left( u \in \operatorname{supp}U \right),\quad G(U,U) \leq Cg_{r},\quad J(U,U,U,U) \geq cg_{r}^{2}.
+\]
+Use the row sum and (16). For point masses use $J(m,m,m,m) = 1$ and absorb the fixed $g_{1}$.
+
+\noindent\textbf{First application of (6).} Take $\left( A_{2},U,U,A_{3} \right)$ with weight $U \otimes U$. By nonnegativity the squared sum on the left is at least $c_{K}g_{R}^{4}g_{r}^{4}$. Each pairing on the right has two outside rows and two inside rows. Averaging the two edges costs at most $Cg_{r}^{2}$, so $\mathcal{E} \leq C_{K}g_{R}^{2}g_{r}^{4}$. Cancellation yields
+\begin{equation}
+J\left( A_{2},U_{m},A_{3},U_{m} \right) \geq c_{K}g_{R}^{2}\quad(m \in V).
+\end{equation}
+
+\noindent\textbf{Second application.} Use the original quartet and $b = \sum_{m \in V}U_{m} \otimes U_{m}$. The left side is at least $c_{K}N^{2}g_{R}^{8}$ by (19). The right side is bounded above by
+\[
+C_{K}g_{R}^{4}J\left( A_{1},A_{2},A_{3},A_{4} \right)\sum_{m,n \in V}{G\left( U_{m},U_{n} \right)}^{2}.
+\]
+The sum includes overlapping translates. We bound it directly, keeping the two edge averages separate. For fixed $m$, centres within $4r$ contribute $O\left( r^{3}g_{r}^{2} \right)$ by the row sum. For a dyadic shell $s \leq |n - m| < 2s$ beyond $4r$, (3)--(4) bound the contribution by $Cs^{3}g_{s}^{2}$. By (18) this is at most $CR^{3}g_{R}^{2}\left( \frac{s}{R} \right)^{2\alpha - 3}$ up to $R$, and (4) covers the last shell. The same estimate holds at $r$. Since $2\alpha - 3 = \frac{1}{2} > 0$, summing the geometric series over shells bounds the double sum by $CNR^{3}g_{R}^{2} \leq C'N^{2}g_{R}^{2}$. Altogether,
+\[
+c_{K}N^{2}g_{R}^{8} \leq C_{K}J\left( A_{1},A_{2},A_{3},A_{4} \right)N^{2}g_{R}^{6}.
+\]
+Division proves (1) on dyadic radii. For an arbitrary radius round up to the next dyadic radius. The new $g$ is at least $\frac{g_{R}}{8}$. \hfill$\square$
+\newpage
+
+\section{The continuum field}
+\noindent\emph{Proof of Theorem 2.} For four fixed nonnegative tests with compact supports take $K$ larger than the diameter of their union. By multilinearity and (1),
+\[
+- \operatorname{cum}(S_{R}\left( f_{1} \right),\ldots,S_{R}\left( f_{4} \right)) \geq 2c_{K}\prod_{j = 1}^{4}\left( R^{- 3}\sum_{x}f_{j}\left( \frac{x}{R} \right) \right).
+\]
+The right side tends to $2c_{K}\prod_{j}\int f_{j} > 0$. For each such nonzero test $f$, (5) and the row sum give $c_{f} \leq \mathbb{E}S_{R}(f)^{2} \leq C_{f}$, so the strict sign persists with each variance normalized to one.
+
+\noindent\textbf{Tightness.} We detail the all-scale use of \cite{H}, \S12. Take a smooth partition of unity $\sum_{m \in \mathbb{Z}^{3}}\psi(x - m) = 1$, with $\psi$ supported in $( - 1,1)^{3}$. For $m,n \in \mathbb{Z}^{3}$ let
+\[
+Z_{m,n} = S_{R}\left( \psi(x - m)\exp(\frac{\pi i}{2}n \cdot (x - m)) \right).
+\]
+The second moments are uniformly bounded by (4), since each test is bounded on a translate of a fixed cube. Thus $\mathbb{E}\sum_{m,n}\left( 1 + |m| + |n| \right)^{- 8}|Z_{m,n}|^{2} \leq C$. Balls in this weighted square norm are relatively compact in the norm with exponent $- 10$, by finite truncation. This gives tightness in the latter separable Hilbert space.
+
+To recover the field on a Schwartz test $f$, expand $\theta(y)f(m + y)$ on the torus of side four, with $\theta$ smooth, supported in $( - 2,2)^{3}$ and equal to one on $\operatorname{supp}\psi$. Its coefficients decay faster than any power jointly in $m,n$, uniformly on bounded sets of Schwartz tests. Pairing with the array gives a continuous map into the strong dual and recovers $S_{R}$ by the partition of unity.
+
+\noindent\textbf{Passage of moments.} The spin pairing bound proved in \cite{H}, \S12, bounds each even moment by the sum over Gaussian pairings with absolute test weights. By (4) this gives uniform eighth moments for every fixed compact smooth test. Hölder's inequality gives uniform integrability of products of up to four evaluations. Joint convergence therefore carries (2) to every subsequential limit.
+
+Finally let $b_{R} = \frac{\sqrt{R^{3}X_{R}}}{a_{R}}$ for an alternative positive normalization. If $b_{R} \rightarrow 0$ along a subsequence, tightness forces the zero field there. If $b_{R} \rightarrow \infty$, the variance lower bound and fourth moment upper bound on one positive test contradict tightness by Paley--Zygmund. Along any sequence with nonzero limit we can therefore extract a subsequence with $b_{R} \rightarrow b \in (0,\infty)$ and $S_{R}$ convergent in law. Cram\'er--Wold gives joint convergence from convergence on single tests. This determines every finite collection of the rescaled array coordinates, hence their law in the separable weighted Hilbert space. Tightness and continuous reconstruction give convergence in the strong dual. The limiting fourth cumulant is multiplied by $b^{4}$. Spin symmetry allows either sign.
+
+For a bounded continuous cylinder function of tests on one side of a coordinate plane, conditioning on the plane spins in a symmetric free box expresses its expectation against its reflected conjugate as a mean square. Taking the free limit and then the field limit proves reflection positivity, as in \cite{H}, \S12. \hfill$\square$
+
+
+\begin{thebibliography}{ADS}
+\bibitem[H]{H} Tzu Chen Huang.
+\emph{A one-bubble inequality and non-Gaussian limits of the critical three-dimensional Ising model.}
+\href{https://hexagonmath.org/2612.01421v1}{Hexagon 2612.01421v1}, 12 December 2026.
+\bibitem[AD]{AD} M. Aizenman and H. Duminil-Copin.
+\emph{Marginal triviality of the scaling limits of critical 4D Ising and $\varphi_4^4$ models.}
+\href{https://arxiv.org/abs/1912.07973v4}{arXiv:1912.07973v4}, \S5.
+\bibitem[ADS]{ADS} M. Aizenman, H. Duminil-Copin and V. Sidoravicius.
+\emph{Random currents and continuity of Ising model's spontaneous magnetization.}
+\href{https://arxiv.org/abs/1311.1937v3}{arXiv:1311.1937v3}.
+\bibitem[DSS]{DSS} J. Ding, J. Song and R. Sun.
+\emph{A new correlation inequality for Ising models with external fields.}
+\href{https://arxiv.org/abs/2107.09243v3}{arXiv:2107.09243v3}, Corollary 1.3.
+\end{thebibliography}
+\end{document}
